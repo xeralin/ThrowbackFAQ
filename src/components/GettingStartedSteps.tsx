@@ -50,7 +50,7 @@ function LauncherSteps() {
         <OnWindows>
           <p>
             Download{" "}
-            <a href={site.installerUrl}>
+            <a href={site.exeUrl}>
               <code>ThrowbackLauncher.exe</code>
             </a>{" "}
             and run it. <a href="#browser-block">Follow these steps</a> if your
@@ -82,24 +82,6 @@ function LauncherSteps() {
           </ol>
         </OnLinux>
       </Prose>
-
-      <OnWindows>
-        <SectionTitle>Installation</SectionTitle>
-        <Prose>
-          <p>
-            Press <strong>Install</strong> and follow the steps in the
-            installer. Once the exclusion is added, turn{" "}
-            <strong>Real-time protection</strong> back on and press{" "}
-            <strong>Launch</strong>.
-          </p>
-          <ContentImage
-            src="/media/others/installer.webp"
-            width={920}
-            height={568}
-            className="max-w-[460px] rounded-none border-0"
-          />
-        </Prose>
-      </OnWindows>
     </>
   );
 }
