@@ -58,6 +58,12 @@ const faqs: FaqItem[] = [
     a: (
       <ul>
         <li>
+          <strong>Encountered error downloading chunk</strong> or{" "}
+          <strong>Connection timeout downloading chunk</strong> — Safe to
+          ignore, since the Steam servers were briefly unreachable and the
+          Launcher retries automatically
+        </li>
+        <li>
           <strong>Could not connect to Steam</strong> — Check your internet
           connection and try again, since the Steam servers may be briefly
           unreachable
@@ -97,9 +103,10 @@ const faqs: FaqItem[] = [
     a: (
       <ul>
         <li>
-          <strong>Encountered error downloading chunk</strong> — Safe to ignore,
-          since the Steam servers were briefly unreachable and the downloader
-          retries automatically
+          <strong>Encountered error downloading chunk</strong> or{" "}
+          <strong>Connection timeout downloading chunk</strong> — Safe to
+          ignore, since the Steam servers were briefly unreachable and the
+          downloader retries automatically
         </li>
         <li>
           <strong>Depot is not available</strong> — You do not own R6S on Steam,
@@ -113,6 +120,12 @@ const faqs: FaqItem[] = [
           <strong>The process cannot access the file</strong> — Close any
           program that might be interfering, such as your antivirus or another
           game instance
+        </li>
+        <li>
+          <strong>Failed to find any server with chunk</strong> or{" "}
+          <strong>Unable to download manifest</strong> — Use{" "}
+          <strong>Verify the game</strong> in the downloader to continue the
+          download
         </li>
       </ul>
     ),
