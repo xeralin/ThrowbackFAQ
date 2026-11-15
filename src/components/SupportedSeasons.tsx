@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Prose } from "@/components/Prose";
-import { SeasonTable } from "@/components/SeasonTable";
+import type { SeasonRow } from "@/components/SeasonTable";
 import { SectionTitle } from "@/components/SectionTitle";
 import { CHEVRON_RIGHT, StrokeIcon } from "@/components/StrokeIcon";
 import {
@@ -13,6 +13,42 @@ import {
   panel,
 } from "@/components/ui";
 import { SUPPORT, seasonYear, yearGroups } from "@/config/liberator-builds";
+
+const cell = "flex h-8 items-center border-border px-[0.6rem]";
+
+function SeasonRows({ rows }: { rows: SeasonRow[] }) {
+  const events = rows.some((row) => row.event);
+  return (
+    <div className={`mb-5 w-fit max-w-full overflow-x-auto ${panel}`}>
+      <div
+        className={`grid ${events ? "grid-cols-[repeat(3,max-content)]" : "grid-cols-[repeat(2,max-content)]"}`}
+      >
+        {rows.map(({ season, operation, event, build }, index) => {
+          const line = index > 0 ? "border-t" : "";
+          return (
+            <Fragment key={build}>
+              <div
+                className={`${cell} ${line} border-r whitespace-nowrap font-display text-ui font-bold text-text`}
+              >
+                {season} {operation}
+              </div>
+              {events ? (
+                <div
+                  className={`${cell} ${line} border-r whitespace-nowrap text-[0.78rem] text-text-muted`}
+                >
+                  {event?.replaceAll(" / ", ", ")}
+                </div>
+              ) : null}
+              <div className={`${cell} ${line}`}>
+                <code className="code-chip">{build}</code>
+              </div>
+            </Fragment>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function SupportedSeasons() {
   const [year, setYear] = useState(0);
@@ -42,10 +78,7 @@ export function SupportedSeasons() {
                 key={rows[0].build}
                 className={`[grid-area:1/1] ${index === year ? "" : "invisible"}`}
               >
-                <SeasonTable
-                  rows={rows}
-                  showEvent={rows.some((row) => row.event)}
-                />
+                <SeasonRows rows={rows} />
               </div>
             ))}
           </div>

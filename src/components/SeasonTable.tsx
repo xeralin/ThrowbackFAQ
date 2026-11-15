@@ -8,11 +8,9 @@ export type SeasonRow = {
 
 export function SeasonTable({
   rows,
-  showEvent,
   showVersion,
 }: {
   rows: SeasonRow[];
-  showEvent?: boolean;
   showVersion?: boolean;
 }) {
   return (
@@ -22,25 +20,15 @@ export function SeasonTable({
           <tr>
             <th>Season</th>
             <th>Operation</th>
-            {showEvent ? <th>Event</th> : null}
             {showVersion ? <th>Version</th> : null}
             <th>Build</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ season, operation, event, version, build }) => (
+          {rows.map(({ season, operation, version, build }) => (
             <tr key={build}>
               <td>{season}</td>
               <td>{operation}</td>
-              {showEvent ? (
-                <td>
-                  {event?.split(" / ").map((name) => (
-                    <span key={name} className="block">
-                      {name}
-                    </span>
-                  ))}
-                </td>
-              ) : null}
               {showVersion ? <td>{version}</td> : null}
               <td>
                 <span className="flex flex-col items-center">
