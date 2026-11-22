@@ -79,7 +79,9 @@ function LauncherSteps() {
               file properties to make it executable
             </li>
           </ol>
-          <Note className="my-3">Requires Wayland. X11 is not supported.</Note>
+          <Note variant="error" className="my-3">
+            Requires a Wayland session. X11 is not supported.
+          </Note>
         </OnLinux>
       </Prose>
     </>
