@@ -26,12 +26,11 @@ function LauncherSteps() {
           </p>
           <ol>
             <li>
-              Search for <strong>Virus & threat protection</strong> in the
-              Windows Start menu
-            </li>
-            <li>
-              Click <strong>Manage settings</strong> under{" "}
-              <em>Virus & threat protection settings</em>
+              Open{" "}
+              <a href="windowsdefender://threatsettings">
+                Virus & threat protection settings
+              </a>{" "}
+              in Windows Security
             </li>
             <li>
               Turn off <strong>Real-time protection</strong>
@@ -80,6 +79,7 @@ function LauncherSteps() {
               file properties to make it executable
             </li>
           </ol>
+          <Note className="my-3">Requires Wayland. X11 is not supported.</Note>
         </OnLinux>
       </Prose>
     </>
