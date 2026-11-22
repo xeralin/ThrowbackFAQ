@@ -14,7 +14,7 @@ import {
 } from "@/components/ui";
 import { SUPPORT, seasonYear, yearGroups } from "@/config/liberator-builds";
 
-const cell = "flex h-8 items-center border-border px-[0.6rem]";
+const cell = "flex min-h-8 items-center border-border px-[0.6rem]";
 
 function SeasonRows({ rows }: { rows: SeasonRow[] }) {
   const events = rows.some((row) => row.event);
@@ -30,16 +30,24 @@ function SeasonRows({ rows }: { rows: SeasonRow[] }) {
               <div
                 className={`${cell} ${line} border-r whitespace-nowrap font-display text-ui font-bold text-text`}
               >
-                {season} {operation}
+                <span className="text-box-cap">
+                  {season} {operation}
+                </span>
               </div>
               {events ? (
                 <div
                   className={`${cell} ${line} border-r whitespace-nowrap text-[0.78rem] text-text-muted`}
                 >
-                  {event?.replaceAll(" / ", ", ")}
+                  <div className="py-1.5">
+                    {event?.split(" / ").map((name) => (
+                      <span key={name} className="block leading-5">
+                        {name}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               ) : null}
-              <div className={`${cell} ${line}`}>
+              <div className={`${cell} ${line} justify-center`}>
                 <code className="code-chip">{build}</code>
               </div>
             </Fragment>
