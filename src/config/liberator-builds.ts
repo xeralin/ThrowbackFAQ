@@ -16,7 +16,7 @@ export const SUPPORT: SeasonRow[] = [
     event: "Outbreak",
     build: "11726982",
   },
-  { season: "Y3S2", operation: "Para Bellum", build: "11965022" },
+  { season: "Y3S2", operation: "Para Bellum", build: "12106115" },
   {
     season: "Y3S3",
     operation: "Grim Sky",
