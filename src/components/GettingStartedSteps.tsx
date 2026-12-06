@@ -10,49 +10,26 @@ import { MethodSwitch } from "@/components/MethodSwitch";
 import { site } from "@/config/site";
 import { OnLinux, OnWindows } from "@/components/OnPlatform";
 import { useMethod } from "@/lib/method";
-import { usePlatform } from "@/lib/platform";
 
 function LauncherSteps() {
-  const platform = usePlatform();
-
   return (
     <>
-      <OnWindows>
-        <SectionTitle flush>Antivirus</SectionTitle>
-        <Prose>
-          <p>
-            Windows Security may flag the Launcher as a false positive because
-            it is not signed by a verified developer.
-          </p>
-          <ol>
-            <li>
-              Open{" "}
-              <a href="windowsdefender://threatsettings">
-                Virus & threat protection settings
-              </a>{" "}
-              in Windows Security
-            </li>
-            <li>
-              Turn off <strong>Real-time protection</strong>
-            </li>
-          </ol>
-          <Note className="my-3">
-            If you have any concerns, the{" "}
-            <ExternalLink href={site.launcherRepoUrl}>source code</ExternalLink>{" "}
-            is available on GitHub.
-          </Note>
-        </Prose>
-      </OnWindows>
-
-      <SectionTitle flush={platform === "linux"}>Download</SectionTitle>
+      <SectionTitle flush>Download</SectionTitle>
       <Prose>
         <OnWindows>
+          <p>
+            Windows Security may flag the Launcher as a false positive because
+            it is not signed by a verified developer. If you have any concerns,
+            the{" "}
+            <ExternalLink href={site.launcherRepoUrl}>source code</ExternalLink>{" "}
+            is available on GitHub.
+          </p>
           <p>
             Download{" "}
             <a href={site.exeUrl}>
               <code>ThrowbackLauncher.exe</code>
             </a>{" "}
-            and run it. <a href="#browser-block">Follow these steps</a> if your
+            and run it. Follow <a href="#browser-block">these steps</a> if your
             browser blocks the download.
           </p>
           <p>
@@ -65,6 +42,10 @@ function LauncherSteps() {
             height={1191}
             className="max-w-[300px] rounded-md"
           />
+          <p>
+            Follow the steps in the Launcher to{" "}
+            <a href="#antivirus-exclusion">add an antivirus exclusion</a>.
+          </p>
         </OnWindows>
         <OnLinux>
           <ol>
