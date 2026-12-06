@@ -77,7 +77,10 @@ export default function ExtendedRules() {
           staff.
         </Note>
 
-        <h3>6. Personal Information</h3>
+        <h3>6. Self-Promotion</h3>
+        <p>Self-promotion and advertising of any kind are prohibited.</p>
+
+        <h3>7. Personal Information</h3>
         <p>
           Sharing the personal information of a non-consenting individual —
           otherwise known as doxxing — is strictly prohibited. This includes,
