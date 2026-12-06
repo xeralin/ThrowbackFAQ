@@ -21,8 +21,8 @@ const faqs: FaqItem[] = [
     a: (
       <>
         <p>
-          Some browsers block downloads that contain executable files. To get
-          around this, follow the steps for your browser.
+          Some browsers block downloads that contain unknown executable files.
+          To get around this, follow the steps for your browser.
         </p>
         <ul>
           <li>
