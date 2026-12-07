@@ -12,6 +12,11 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <link
+        rel="discord:component-embed"
+        type="application/json"
+        href={`${site.url}/containers/index.json`}
+      />
       <Hero
         tag="Operation Throwback"
         corner="R6S"
