@@ -19,33 +19,37 @@ function LauncherSteps() {
         <OnWindows>
           <p>
             Windows Security may flag the Launcher as a false positive because
-            it is not signed by a verified developer. If you have any concerns,
-            the{" "}
+            it is not signed by a verified developer.
+          </p>
+          <Note className="my-3">
+            If you have any concerns, the{" "}
             <ExternalLink href={site.launcherRepoUrl}>source code</ExternalLink>{" "}
             is available on GitHub.
-          </p>
-          <p>
-            Download{" "}
-            <a href={site.exeUrl}>
-              <code>ThrowbackLauncher.exe</code>
-            </a>{" "}
-            and run it. Follow <a href="#browser-block">these steps</a> if your
-            browser blocks the download.
-          </p>
-          <p>
-            If Windows shows <em>Windows protected your PC</em>, click{" "}
-            <strong>More info</strong> and then <strong>Run anyway</strong>.
-          </p>
-          <ContentImage
-            src="/media/others/smartscreen-run-anyway.webp"
-            width={1273}
-            height={1191}
-            className="max-w-[300px] rounded-md"
-          />
-          <p>
-            Follow the steps in the Launcher to{" "}
-            <a href="#antivirus-exclusion">add an antivirus exclusion</a>.
-          </p>
+          </Note>
+          <ol>
+            <li>
+              Download{" "}
+              <a href={site.exeUrl}>
+                <code>ThrowbackLauncher.exe</code>
+              </a>{" "}
+              and run it
+              <ul>
+                <li>
+                  Follow <a href="#browser-block">these steps</a> if your
+                  browser blocks the download
+                </li>
+                <li>
+                  If Windows shows <em>Windows protected your PC</em>, click{" "}
+                  <strong>More info</strong> and then{" "}
+                  <strong>Run anyway</strong>
+                </li>
+              </ul>
+            </li>
+            <li>
+              Follow the steps in the Launcher to{" "}
+              <a href="#antivirus-exclusion">add an antivirus exclusion</a>
+            </li>
+          </ol>
         </OnWindows>
         <OnLinux>
           <ol>

@@ -285,6 +285,10 @@
   .prose ol {
     list-style: decimal;
   }
+  .prose li > ul {
+    list-style: circle;
+    margin-bottom: 0;
+  }
   .prose p {
     margin-bottom: 0.75rem;
   }
