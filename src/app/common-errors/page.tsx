@@ -86,8 +86,8 @@ const faqs: FaqItem[] = [
           <OnWindows> your antivirus or</OnWindows> another game instance
         </li>
         <li>
-          <strong>Not enough disk space</strong> — Free up storage space with
-          Shears or pick a different library
+          <strong>Not enough disk space</strong> — Free up storage space or pick
+          a different library
         </li>
         <li>
           <strong>Download failed</strong> — Press <strong>Verify</strong> to
