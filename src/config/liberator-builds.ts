@@ -174,6 +174,7 @@ export const SUPPORT: SeasonRow[] = [
   { season: "Y10S4", operation: "Tenfold Pursuit", build: "101173381" },
   { season: "Y11S1", operation: "Silent Hunt", build: "108519331" },
   { season: "Y11S2", operation: "System Override", build: "114706078" },
+  { season: "Y11S3", operation: "Split Fire", build: "118144515" },
 ];
 
 export function seasonYear(row: SeasonRow): number {
