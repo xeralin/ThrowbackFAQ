@@ -14,7 +14,7 @@ export const site = {
   launcherRepoUrl,
   exeUrl: `${launcherRepoUrl}/releases/latest/download/ThrowbackLauncher.exe`,
   appImageUrl: `${launcherRepoUrl}/releases/latest/download/ThrowbackLauncher.AppImage`,
-  jvavDownloaderUrl: `${jvavRepoUrl}/releases/latest`,
+  jvavRepoUrl,
   jvavBatUrl: `${jvavRepoUrl}/releases/latest/download/r6downloader.bat`,
   helpChannelUrl:
     "https://discord.com/channels/1092820800203141130/1106957787516379267",

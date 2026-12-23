@@ -50,7 +50,7 @@ export default function Liberator() {
 
       <Note>
         The Liberator for{" "}
-        <ExternalLink href={site.jvavDownloaderUrl}>
+        <ExternalLink href={site.jvavRepoUrl}>
           JVAV&apos;s Downloader
         </ExternalLink>{" "}
         is still available in{" "}
