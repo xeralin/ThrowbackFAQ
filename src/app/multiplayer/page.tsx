@@ -1,0 +1,115 @@
+import { FaqHero } from "@/components/FaqHero";
+import { SectionTitle } from "@/components/SectionTitle";
+import { Prose } from "@/components/Prose";
+import { FaqAccordion, type FaqItem } from "@/components/FaqAccordion";
+import { ContentImage } from "@/components/ContentImage";
+import { ExternalLink } from "@/components/ExternalLink";
+import { Note } from "@/components/Note";
+import { OnLinux, OnWindows } from "@/components/OnPlatform";
+import { site } from "@/config/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata("multiplayer");
+
+const faqs: FaqItem[] = [
+  {
+    id: "host-matters",
+    q: "Does it matter who hosts the game?",
+    a: (
+      <p>
+        Yes. The player with the most stable internet connection should host. If
+        you are experiencing lag, try switching hosts.
+      </p>
+    ),
+  },
+  {
+    id: "join-game",
+    q: "I cannot join the hosted game. What should I do?",
+    a: (
+      <ol>
+        <li>
+          <strong>Build</strong> — All players must download the same build,
+          which the in-game <strong>Show Metrics</strong> option confirms
+        </li>
+        <li>
+          <strong>Network</strong> — Make sure all players are connected to the
+          same network and no other VPN is running
+        </li>
+        <li>
+          <strong>Restart</strong> — Try restarting both the game and Radmin VPN
+        </li>
+        <OnWindows>
+          <li>
+            <strong>Firewall</strong> — Make sure the old R6S build is allowed
+            through your firewall for both private and public networks
+            <ContentImage
+              src="/media/others/radmin-firewall.webp"
+              width={524}
+              height={160}
+            />
+          </li>
+        </OnWindows>
+      </ol>
+    ),
+  },
+];
+
+export default function Multiplayer() {
+  return (
+    <>
+      <FaqHero page="multiplayer" />
+
+      <Note>
+        If you use{" "}
+        <ExternalLink href={site.launcherRepoUrl}>
+          Xera&apos;s Launcher
+        </ExternalLink>
+        , create a network on its <strong>Multiplayer</strong> page instead.
+      </Note>
+
+      <SectionTitle>Radmin VPN Setup</SectionTitle>
+      <Prose>
+        <ol>
+          <OnWindows>
+            <li>
+              Download and install{" "}
+              <ExternalLink href={site.radminVpnUrl}>Radmin VPN</ExternalLink>
+            </li>
+          </OnWindows>
+          <OnLinux>
+            <li>
+              Download the{" "}
+              <ExternalLink href={site.radminVpnUrl}>
+                Radmin VPN installer
+              </ExternalLink>{" "}
+              for Windows
+            </li>
+            <li>
+              Open the Launcher Settings and select the downloaded{" "}
+              <code>.exe</code> under <strong>Radmin VPN</strong>
+            </li>
+          </OnLinux>
+          <li>
+            Open <strong>Network</strong> at the top of Radmin VPN and create a
+            network, or join one that your friends are already in
+          </li>
+        </ol>
+      </Prose>
+
+      <SectionTitle>How to Play</SectionTitle>
+      <Prose>
+        <ol>
+          <li>Make sure all players are connected to the same network</li>
+          <li>Launch the game and create a local custom game</li>
+          <li>
+            Other players can join by selecting <strong>Join Local</strong> from
+            the main menu
+          </li>
+        </ol>
+      </Prose>
+
+      <SectionTitle>Frequently Asked Questions</SectionTitle>
+      <FaqAccordion items={faqs} />
+    </>
+  );
+}
